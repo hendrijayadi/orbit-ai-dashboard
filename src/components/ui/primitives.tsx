@@ -42,9 +42,27 @@ export function Card({
   );
 }
 
-export function Badge({ children }: { children: ReactNode }) {
+const badgeTone = {
+  success: "bg-success-weak text-success",
+  danger: "bg-danger-weak text-danger",
+  warning: "bg-warning-weak text-orange",
+  neutral: "bg-neutral-weak text-muted",
+  brand: "bg-brand-weak text-brand",
+} as const;
+
+export function Badge({
+  children,
+  tone = "success",
+  className = "",
+}: {
+  children: ReactNode;
+  tone?: keyof typeof badgeTone;
+  className?: string;
+}) {
   return (
-    <span className="inline-flex items-center whitespace-nowrap rounded-full bg-success-weak px-2.5 py-1 text-xs font-medium leading-4 text-success">
+    <span
+      className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium leading-4 ${badgeTone[tone]} ${className}`}
+    >
       {children}
     </span>
   );
@@ -131,8 +149,11 @@ export function CardHeader({
   subtitle,
   dark = false,
   right,
+  tileClassName,
 }: {
   icon?: IconSvgElement;
+  /** Warna tile ikon, mis. "rounded-full bg-brand-weak text-brand" */
+  tileClassName?: string;
   title: string;
   subtitle: string;
   dark?: boolean;
@@ -143,7 +164,9 @@ export function CardHeader({
       {icon && (
         <IconTile
           icon={icon}
-          className={dark ? "rounded-full bg-[#23282e] text-white" : "rounded-lg bg-neutral-weak text-strong"}
+          className={
+            tileClassName ?? (dark ? "rounded-full bg-[#23282e] text-white" : "rounded-lg bg-neutral-weak text-strong")
+          }
         />
       )}
       <div className="min-w-0 flex-1 pt-px">

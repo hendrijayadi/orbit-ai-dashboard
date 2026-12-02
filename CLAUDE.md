@@ -12,15 +12,31 @@ Implementasi kode dari desain Figma **Orbit AI → Home / v2 · Sidebar**.
 - Ikon: Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`), set ikon yang sama dengan desain Figma
 - Grafik: SVG/CSS buatan sendiri (tanpa library chart) agar mirip piksel dengan desain
 
+## Halaman (route)
+| Route | Frame Figma |
+|---|---|
+| `/` Overview | `40004287:499` + state overlay di section `40004287:1348` |
+| `/usage` Usage | section `40004287:8466` |
+| `/logs` Logs | section `40004287:14345` |
+
 ## Struktur folder
 ```
 src/
-  app/            layout, page, globals.css (design tokens)
+  app/
+    layout.tsx        font + globals
+    (app)/layout.tsx  kerangka bersama: Sidebar + OverlayProvider
+    (app)/page.tsx    Overview
+    (app)/usage/      halaman Usage
+    (app)/logs/       halaman Logs
+    globals.css       design tokens (@theme)
   components/
-    layout/       Sidebar, PageHeader
-    cards/        KpiCard, RequestsByModel, TokenUsage, AgentRuns, CreditBalance, ...
-    ui/           komponen kecil: Badge, Card, IconButton, ...
-  data/           data dummy dashboard (dashboard.ts)
+    layout/       Sidebar, PageHeader, DateRangeButton
+    cards/        kartu Overview
+    usage/        grafik, kartu, toolbar & modal halaman Usage
+    logs/         ringkasan, tabel, toolbar & drawer halaman Logs
+    overlays/     command palette, top up (global)
+    ui/           primitives (Card, Badge, Icon...), overlay (Popover, Modal, Drawer, Toggle, Checkbox), motion
+  data/           data dummy: dashboard.ts, usage.ts, logs.ts
 ```
 
 ## Aturan desain

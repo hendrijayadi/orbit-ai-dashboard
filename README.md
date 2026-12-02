@@ -25,6 +25,11 @@ Next.js 16 · TypeScript · Tailwind CSS v4 · Hugeicons
 ## Deployment
 Di-deploy ke Vercel otomatis setiap push ke branch `main`.
 
+## Halaman
+- `/` Overview
+- `/usage` Usage (spend, budget, rate limits, API keys, alerts)
+- `/logs` Logs (histogram per jam, request log, drawer detail, live tail)
+
 ## Progres
 - [x] Step 01 – Desain Figma
 - [x] Step 02 – Setup project & dokumentasi

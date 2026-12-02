@@ -118,31 +118,24 @@ export function Popover({
 /* Modal                                                               */
 /* ------------------------------------------------------------------ */
 
-export function Modal({
-  open,
-  onClose,
-  children,
-  label,
-  className = "",
-}: {
-  open: boolean;
-  onClose: () => void;
-  children: ReactNode;
-  label: string;
-  className?: string;
-}) {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+/**
+ * Perilaku dialog bersama (Modal & Drawer): Escape menutup, fokus terkunci
+ * di dalam panel, scroll halaman dikunci, dan fokus dikembalikan saat tutup.
+ */
+function useDialogBehavior(open: boolean, onClose: () => void, panelRef: RefObject<HTMLDivElement | null>) {
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!open) return;
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      // jaga fokus tetap di dalam modal
+      if (e.key === "Escape") onCloseRef.current();
       if (e.key === "Tab" && panelRef.current) {
         const items = panelRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, [tabindex]:not([tabindex="-1"])',
+          'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
         );
         if (!items.length) return;
         const first = items[0];
@@ -159,7 +152,6 @@ export function Modal({
     document.addEventListener("keydown", onKey);
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
-    // fokus elemen pertama yang ditandai, atau panel
     requestAnimationFrame(() => {
       const target = panelRef.current?.querySelector<HTMLElement>("[data-autofocus]");
       (target ?? panelRef.current)?.focus();
@@ -169,7 +161,25 @@ export function Modal({
       document.body.style.overflow = overflow;
       previouslyFocused?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open, panelRef]);
+}
+
+export function Modal({
+  open,
+  onClose,
+  children,
+  label,
+  className = "",
+}: {
+  open: boolean;
+  onClose: () => void;
+  children: ReactNode;
+  label: string;
+  className?: string;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  useDialogBehavior(open, onClose, panelRef);
 
   return (
     <AnimatePresence>
@@ -195,6 +205,61 @@ export function Modal({
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className={`relative w-full overflow-hidden border border-stroke bg-surface shadow-e4 outline-none ${className}`}
+          >
+            {children}
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Drawer (panel dari kanan)                                           */
+/* ------------------------------------------------------------------ */
+
+export function Drawer({
+  open,
+  onClose,
+  children,
+  label,
+  width = 520,
+}: {
+  open: boolean;
+  onClose: () => void;
+  children: ReactNode;
+  label: string;
+  width?: number;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  useDialogBehavior(open, onClose, panelRef);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <div className="fixed inset-0 z-50">
+          <motion.div
+            aria-hidden
+            className="absolute inset-0 bg-contrast/20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+          />
+          <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
+            tabIndex={-1}
+            style={{ width }}
+            initial={reduce ? { opacity: 0 } : { x: "100%" }}
+            animate={reduce ? { opacity: 1 } : { x: 0 }}
+            exit={reduce ? { opacity: 0 } : { x: "100%" }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-y-0 right-0 flex max-w-full flex-col overflow-hidden rounded-l-card bg-surface shadow-e4 outline-none"
           >
             {children}
           </motion.div>
@@ -262,10 +327,13 @@ export function Toggle({
   checked,
   onChange,
   label,
+  tone = "brand",
 }: {
   checked: boolean;
   onChange: (v: boolean) => void;
   label: string;
+  /** Warna saat aktif: ungu (default) atau hijau untuk status live */
+  tone?: "brand" | "success";
 }) {
   return (
     <button
@@ -275,7 +343,7 @@ export function Toggle({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={`relative h-5 w-9 shrink-0 rounded-full transition-colors duration-200 ${
-        checked ? "bg-brand" : "bg-neutral-soft"
+        checked ? (tone === "success" ? "bg-emerald" : "bg-brand") : "bg-neutral-soft"
       }`}
     >
       <span

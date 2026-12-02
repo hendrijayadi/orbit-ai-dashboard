@@ -25,6 +25,8 @@ import {
   UnfoldMoreIcon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useOverlays } from "@/components/overlays/OverlayProvider";
 import {
@@ -36,15 +38,15 @@ import {
 import { Icon } from "@/components/ui/primitives";
 import { user, workspaces } from "@/data/dashboard";
 
-type NavItem = { label: string; icon: IconSvgElement; active?: boolean };
+type NavItem = { label: string; icon: IconSvgElement; href?: string };
 
 const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "MONITOR",
     items: [
-      { label: "Overview", icon: DashboardSquare01Icon, active: true },
-      { label: "Usage", icon: ChartColumnIcon },
-      { label: "Logs", icon: LeftToRightListBulletIcon },
+      { label: "Overview", icon: DashboardSquare01Icon, href: "/" },
+      { label: "Usage", icon: ChartColumnIcon, href: "/usage" },
+      { label: "Logs", icon: LeftToRightListBulletIcon, href: "/logs" },
     ],
   },
   {
@@ -94,20 +96,20 @@ const agentItems = [
 ];
 
 function NavLink({ item }: { item: NavItem }) {
+  const pathname = usePathname();
+  const active = item.href !== undefined && pathname === item.href;
   return (
-    <a
-      href="#"
-      aria-current={item.active ? "page" : undefined}
+    <Link
+      href={item.href ?? "#"}
+      aria-current={active ? "page" : undefined}
       className={`relative flex h-10 items-center gap-2.5 rounded-md px-3 text-sm font-medium leading-5 text-strong transition-colors ${
-        item.active ? "bg-neutral-soft" : "hover:bg-neutral-weak"
+        active ? "bg-neutral-soft" : "hover:bg-neutral-weak"
       }`}
     >
-      {item.active && (
-        <span className="absolute left-0 top-[11px] h-[18px] w-[3px] rounded-[2px] bg-brand" />
-      )}
+      {active && <span className="absolute left-0 top-[11px] h-[18px] w-[3px] rounded-[2px] bg-brand" />}
       <Icon icon={item.icon} size={18} />
       {item.label}
-    </a>
+    </Link>
   );
 }
 

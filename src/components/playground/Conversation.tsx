@@ -32,7 +32,7 @@ function ToolChip({ call }: { call: ToolCall }) {
         <button
           type="button"
           {...props}
-          className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-brand-weak px-2.5 py-1 text-xs text-brand transition-colors hover:bg-[#e0e3ff]"
+          className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-brand-weak px-2.5 py-1 text-xs text-brand transition-colors hover:opacity-85"
         >
           <Icon icon={Message01Icon} size={13} />
           {call.name} · {call.results} results · {call.ms} ms
@@ -100,7 +100,7 @@ function AssistantMessage({
 
   return (
     <div className="flex gap-3">
-      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-on-color">
         <Icon icon={SparklesIcon} size={14} />
       </span>
       <div className="min-w-0 flex-1">

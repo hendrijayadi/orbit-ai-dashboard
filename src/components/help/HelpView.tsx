@@ -552,7 +552,7 @@ function ChatWidget({ open, onClose }: { open: boolean; onClose: () => void }) {
           transition={{ duration: 0.2 }}
           className="fixed bottom-6 right-6 z-50 flex h-[min(600px,calc(100vh-48px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-card border border-stroke bg-surface shadow-e4"
         >
-          <header className="flex items-center gap-3 bg-contrast px-5 py-4 text-white">
+          <header className="on-dark flex items-center gap-3 bg-contrast px-5 py-4 text-white">
             <span className="flex size-9 items-center justify-center rounded-full bg-brand">
               <Icon icon={SparklesIcon} size={18} />
             </span>
@@ -573,7 +573,7 @@ function ChatWidget({ open, onClose }: { open: boolean; onClose: () => void }) {
                 <div key={m.id} className={m.from === "me" ? "flex justify-end" : ""}>
                   <p className={`max-w-[80%] rounded-xl px-3.5 py-2.5 text-xs leading-[18px] ${m.from === "me" ? "bg-contrast text-white" : "bg-neutral-weak text-strong"}`}>{m.text}</p>
                   {m.link && (
-                    <Link href={m.link.href} className="mt-2 inline-flex rounded-full bg-brand-weak px-3 py-1 text-xs font-medium text-brand hover:bg-[#e0e3ff]">
+                    <Link href={m.link.href} className="mt-2 inline-flex rounded-full bg-brand-weak px-3 py-1 text-xs font-medium text-brand hover:opacity-85">
                       {m.link.label}
                     </Link>
                   )}

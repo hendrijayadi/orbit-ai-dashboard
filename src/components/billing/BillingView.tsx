@@ -409,7 +409,7 @@ export function BillingView() {
           <FadeIn index={5} className="min-w-0">
             <Card className="flex min-w-0 flex-col px-6 pb-6 pt-[22px]">
               <CardHeader icon={CreditCardIcon} tileClassName="rounded-full bg-neutral-weak text-strong" title="Payment method" subtitle="Charged on the 15th" />
-              <div className="relative mt-6 h-[140px] overflow-hidden rounded-xl bg-contrast p-5 text-white">
+              <div className="on-dark relative mt-6 h-[140px] overflow-hidden rounded-xl bg-contrast p-5 text-white">
                 <span className="absolute -right-10 -top-12 size-[150px] rounded-full bg-brand" aria-hidden />
                 <span className="absolute -bottom-14 -right-6 size-[112px] rounded-full bg-lime" aria-hidden />
                 <p className="relative text-sm font-medium">VISA</p>
@@ -532,7 +532,7 @@ function ChangePlanModal({
             <div key={p.id} className={`flex min-h-[420px] flex-col rounded-2xl p-6 ${isCurrent ? "border-2 border-brand bg-brand-weak p-[23px]" : "border border-stroke"}`}>
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-medium text-strong">{p.name}</h3>
-                {isCurrent && <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-medium text-white">Current</span>}
+                {isCurrent && <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-medium text-on-color">Current</span>}
                 {isScheduled && <span className="rounded-full bg-warning-weak px-2 py-0.5 text-xs font-medium text-warning">From Nov 15</span>}
               </div>
               <p className="mt-3 flex items-baseline gap-1.5 border-b border-stroke-soft pb-5">

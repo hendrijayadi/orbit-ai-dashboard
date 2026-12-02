@@ -187,7 +187,7 @@ export function Modal({
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 pb-6 pt-[max(24px,13.5vh)]">
           <motion.div
             aria-hidden
-            className="fixed inset-0 bg-contrast/20"
+            className="fixed inset-0 bg-[var(--scrim)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -241,7 +241,7 @@ export function Drawer({
         <div className="fixed inset-0 z-50">
           <motion.div
             aria-hidden
-            className="absolute inset-0 bg-contrast/20"
+            className="absolute inset-0 bg-[var(--scrim)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -347,7 +347,7 @@ export function Toggle({
       }`}
     >
       <span
-        className={`absolute top-0.5 size-4 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.15)] transition-[left] duration-200 ${
+        className={`absolute top-0.5 size-4 rounded-full bg-on-color shadow-[0_1px_2px_rgb(0_0_0/0.15)] transition-[left] duration-200 ${
           checked ? "left-[18px]" : "left-0.5"
         }`}
       />
@@ -363,7 +363,7 @@ export function Checkbox({ checked, color }: { checked: boolean; color: string }
       style={
         checked
           ? { background: color, borderColor: color }
-          : { background: "white", borderColor: "var(--color-stroke)" }
+          : { background: "var(--color-surface)", borderColor: "var(--color-stroke)" }
       }
     >
       {checked && (

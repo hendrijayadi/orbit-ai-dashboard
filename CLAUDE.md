@@ -66,6 +66,14 @@ src/
 - Seri grafik: Orbit Pro = `brand` (#6E7BFF), Orbit Fast = `lime` (#A8F04A), Orbit Vision = `contrast` (#16191D).
 - Desktop target 1440px; layout harus tetap rapi di tablet & mobile (sidebar disembunyikan di < lg).
 
+## Dark mode
+- Sumber: section "· Dark" di Figma (mis. `40004318:41532` = Home v2 dark). Nilai token dark ada di `.dark { … }` pada `globals.css`.
+- Tema dipasang lewat kelas `dark` di `<html>` (`ThemeProvider` + skrip anti-kedip di `app/layout.tsx`), pilihan Light/Dark/Auto disimpan di `localStorage` (`orbit-theme`).
+- `contrast` = elemen "hitam" (tombol utama, Orbit Vision, tooltip) → menjadi putih di dark; `text-white` di atasnya ikut terbalik.
+- Teks di atas latar berwarna (brand/merah) pakai `text-on-color` (selalu putih).
+- Area yang harus tetap gelap di kedua tema (kartu kredit, blok kode, bar unsaved, header chat) diberi kelas `on-dark`.
+- Jangan pakai hex mentah untuk warna yang harus mengikuti tema; tambah token baru di kedua blok bila perlu.
+
 ## Alur kerja
 1. Ambil konteks desain via Figma MCP (`get_design_context` per kartu).
 2. Implementasi komponen, data dari `src/data/dashboard.ts`.

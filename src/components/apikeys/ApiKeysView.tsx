@@ -531,7 +531,7 @@ function RevokeBody({ k, onClose, onRevoke }: { k: ApiKey; onClose: () => void; 
             onRevoke(k);
             onClose();
           }}
-          className="h-11 rounded-full bg-red text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+          className="h-11 rounded-full bg-red text-sm font-medium text-on-color transition-opacity hover:opacity-90 disabled:opacity-40"
         >
           Revoke key
         </button>

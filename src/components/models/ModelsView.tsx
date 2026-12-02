@@ -368,7 +368,7 @@ export function ModelsView() {
                 <button
                   type="button"
                   onClick={() => setEditing(missingFallback[0])}
-                  className="mt-4 flex items-center gap-2.5 rounded-xl bg-danger-weak px-4 py-3 text-left text-xs font-medium text-danger hover:bg-[#ffdfe4]"
+                  className="mt-4 flex items-center gap-2.5 rounded-xl bg-danger-weak px-4 py-3 text-left text-xs font-medium text-danger hover:opacity-85"
                 >
                   <Icon icon={Alert02Icon} size={16} className="text-red" />
                   {missingFallback[0].name} has no fallback for 429s

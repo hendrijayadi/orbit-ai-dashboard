@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode berbasis kelas: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Design tokens dari Figma (Orbit AI) */
 @theme {
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -45,6 +48,10 @@
   --radius-card: 24px;
   --radius-6xl: 28px;
 
+  /* Selalu putih: teks/ikon di atas latar berwarna (brand, merah, hijau) */
+  --color-on-color: #ffffff;
+  --color-danger-border: #ffc2cc;
+
   /* Overlay */
   --color-brand-subtle: #f8f8ff;
   --color-danger-weak: #ffebee;
@@ -71,10 +78,66 @@ body {
 .hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    #b8c1cb 0 1.5px,
+    var(--hatch-line) 0 1.5px,
     transparent 1.5px 5px
   );
-  background-color: #f6f7f8;
+  background-color: var(--hatch-bg);
+}
+
+:root {
+  --hatch-line: #b8c1cb;
+  --hatch-bg: #f6f7f8;
+  --scrim: rgb(22 25 29 / 0.2);
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark mode — nilai token dari frame "· Dark" di Figma                */
+/* ------------------------------------------------------------------ */
+.dark {
+  color-scheme: dark;
+  --color-canvas: #0e1013;
+  --color-surface: #23282e;
+  /* elemen "hitam" (tombol utama, Orbit Vision, tooltip) menjadi putih */
+  --color-contrast: #ffffff;
+  /* teks di atas elemen tersebut ikut terbalik */
+  --color-white: #16191d;
+  --color-neutral-weak: #16191d;
+  --color-neutral-soft: #3b4551;
+  --color-brand-weak: #6e7bff29;
+  --color-brand-subtle: #6e7bff14;
+  --color-success-weak: #1fc18b29;
+  --color-warning-weak: #fa821929;
+  --color-danger-weak: #fc698229;
+  --color-lime-weak: #a8f04a29;
+
+  --color-strong: #ffffff;
+  --color-muted: #b2bcc7;
+  --color-soft: #8898a8;
+  --color-disabled: #697c8e;
+  --color-success: #1fc18b;
+  --color-warning: #ffb27a;
+  --color-danger: #fc6982;
+  --color-icon: #8898a8;
+  --color-lime-strong: #a8f04a;
+  --color-red: #fc6982;
+
+  --color-stroke: #445160;
+  --color-stroke-soft: #3b4551;
+  --color-danger-border: #fc698266;
+
+  --hatch-line: #697c8e;
+  --hatch-bg: #16191d;
+  --scrim: rgb(0 0 0 / 0.55);
+}
+
+/* Area yang tetap gelap di kedua tema (kartu kredit, blok kode, dsb.) */
+.on-dark {
+  --color-white: #ffffff;
+  --color-contrast: #16191d;
+}
+.dark .on-dark {
+  box-shadow: inset 0 0 0 1px var(--color-stroke-soft);
 }
 
 /* Slider (Playground): track tipis, isi brand, knob putih bergaris brand */

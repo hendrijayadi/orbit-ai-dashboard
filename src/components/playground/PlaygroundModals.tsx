@@ -126,7 +126,7 @@ function ViewCodeBody({ onClose, settings, system, lastUser }: { onClose: () => 
         ))}
       </div>
       <div className="px-[27px] py-6">
-        <div className="relative rounded-xl bg-contrast">
+        <div className="on-dark relative rounded-xl bg-contrast">
           <button
             type="button"
             onClick={copy}

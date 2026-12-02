@@ -7,11 +7,13 @@ import {
   CubeIcon,
   HeadphonesIcon,
   Key01Icon,
+  Moon02Icon,
   Search01Icon,
   SourceCodeSquareIcon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 import { useMemo, useState } from "react";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { Icon } from "@/components/ui/primitives";
 import { Kbd, Modal } from "@/components/ui/overlay";
 
@@ -22,7 +24,7 @@ type Command = {
   icon: IconSvgElement;
   hint?: string;
   shortcut?: string;
-  action?: "topup";
+  action?: "topup" | "theme";
 };
 
 const commands: Command[] = [
@@ -30,6 +32,7 @@ const commands: Command[] = [
   { id: "playground", group: "QUICK ACTIONS", label: "Open Playground", icon: SourceCodeSquareIcon, shortcut: "⌘ P" },
   { id: "topup", group: "QUICK ACTIONS", label: "Top up credits", icon: CreditCardIcon, action: "topup" },
   { id: "apikey", group: "QUICK ACTIONS", label: "Create API key", icon: Key01Icon },
+  { id: "theme", group: "QUICK ACTIONS", label: "Toggle dark mode", icon: Moon02Icon, action: "theme" },
   { id: "support", group: "RECENT", label: "Support Agent", icon: HeadphonesIcon, hint: "Agent" },
   { id: "pro", group: "RECENT", label: "Orbit Pro", icon: CubeIcon, hint: "Model" },
   { id: "usage", group: "RECENT", label: "Usage, last 30 days", icon: ChartColumnIcon, hint: "Report" },
@@ -53,6 +56,7 @@ export function CommandPalette({
 }
 
 function PaletteContent({ onClose, onTopUp }: { onClose: () => void; onTopUp: () => void }) {
+  const { resolved, setTheme } = useTheme();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
@@ -64,6 +68,10 @@ function PaletteContent({ onClose, onTopUp }: { onClose: () => void; onTopUp: ()
   const run = (c: Command | undefined) => {
     if (!c) return;
     if (c.action === "topup") onTopUp();
+    else if (c.action === "theme") {
+      setTheme(resolved === "dark" ? "light" : "dark");
+      onClose();
+    }
     else onClose();
   };
 

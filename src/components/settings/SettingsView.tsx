@@ -101,7 +101,7 @@ export function SettingsView() {
     <Card className="min-w-0 px-6 pb-6 pt-[22px]">
       <CardHeader icon={Settings02Icon} tileClassName="rounded-full bg-brand-weak text-brand" title="Workspace" subtitle="Name, address and defaults" />
       <div className="mt-6 flex items-center gap-4">
-        <span className="flex size-14 items-center justify-center overflow-hidden rounded-xl bg-brand text-white">
+        <span className="flex size-14 items-center justify-center overflow-hidden rounded-xl bg-brand text-on-color">
           {logo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logo} alt="Workspace logo" className="size-full object-cover" />
@@ -229,7 +229,7 @@ export function SettingsView() {
   );
 
   const dangerCard = (
-    <Card className="min-w-0 border border-[#ffc2cc] px-6 pb-4 pt-[22px]">
+    <Card className="min-w-0 border border-danger-border px-6 pb-4 pt-[22px]">
       <h2 className="text-lg font-medium text-danger">Danger zone</h2>
       <div className="mt-3 flex items-center gap-4 border-b border-stroke-soft py-3">
         <span className="flex-1">
@@ -470,7 +470,7 @@ export function SettingsView() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
-            className="fixed bottom-6 left-1/2 z-40 flex w-[min(600px,calc(100vw-32px))] -translate-x-1/2 items-center gap-3 rounded-full bg-contrast py-2 pl-5 pr-2 text-white shadow-e4 lg:left-[calc(50%+128px)]"
+            className="on-dark fixed bottom-6 left-1/2 z-40 flex w-[min(600px,calc(100vw-32px))] -translate-x-1/2 items-center gap-3 rounded-full bg-contrast py-2 pl-5 pr-2 text-white shadow-e4 lg:left-[calc(50%+128px)]"
           >
             <Icon icon={Alert02Icon} size={18} className="text-lime" />
             <span className="flex-1 text-sm">You have unsaved changes</span>
@@ -754,7 +754,7 @@ function DeleteBody({ onClose, name, slug, onDelete }: { onClose: () => void; na
             onDelete();
             onClose();
           }}
-          className="h-11 rounded-full bg-red text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+          className="h-11 rounded-full bg-red text-sm font-medium text-on-color transition-opacity hover:opacity-90 disabled:opacity-40"
         >
           Delete workspace
         </button>

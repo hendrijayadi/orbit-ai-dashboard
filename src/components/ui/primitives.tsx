@@ -34,7 +34,7 @@ export function Card({
   return (
     <section
       className={`h-full rounded-card transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transform-none ${
-        dark ? "bg-contrast text-white hover:shadow-[0_16px_32px_-16px_rgb(22_25_29/0.45)]" : "bg-surface hover:shadow-e3"
+        dark ? "on-dark bg-contrast text-white hover:shadow-[0_16px_32px_-16px_rgb(22_25_29/0.45)]" : "bg-surface hover:shadow-e3"
       } ${className}`}
     >
       {children}

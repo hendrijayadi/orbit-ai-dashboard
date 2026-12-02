@@ -5,10 +5,10 @@ import {
   Logout03Icon,
   PreferenceHorizontalIcon,
   Sun03Icon,
+  Moon02Icon,
   Tick02Icon,
   UserIcon,
   KeyboardIcon,
-  ArrowRight01Icon,
   ChartColumnIcon,
   ChartIncreaseIcon,
   CreditCardIcon,
@@ -29,6 +29,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useOverlays } from "@/components/overlays/OverlayProvider";
+import { useTheme, type ThemePref } from "@/components/theme/ThemeProvider";
 import {
   MenuDivider,
   MenuItem,
@@ -128,6 +129,38 @@ function GroupLabel({
   );
 }
 
+/** Baris "Theme" di menu akun: pilih Light / Dark / Auto. */
+function ThemeRow() {
+  const { theme, setTheme } = useTheme();
+  const opts: [ThemePref, string][] = [
+    ["light", "Light"],
+    ["dark", "Dark"],
+    ["system", "Auto"],
+  ];
+  return (
+    <div className="flex h-10 items-center gap-2.5 px-3">
+      <Icon icon={theme === "dark" ? Moon02Icon : Sun03Icon} size={18} className="text-strong" />
+      <span className="flex-1 text-sm text-strong">Theme</span>
+      <div role="radiogroup" aria-label="Theme" className="flex rounded-full bg-neutral-weak p-0.5">
+        {opts.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={theme === id}
+            onClick={() => setTheme(id)}
+            className={`rounded-full px-2 py-0.5 text-xs transition-colors ${
+              theme === id ? "bg-surface font-medium text-strong shadow-[0_1px_2px_rgb(0_0_0/0.08)]" : "text-muted hover:text-strong"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Sidebar() {
   const { openPalette } = useOverlays();
   const [workspaceId, setWorkspaceId] = useState("prod");
@@ -147,7 +180,7 @@ export function Sidebar() {
                 className="flex h-14 w-full items-center gap-2.5 rounded-xl bg-neutral-weak pl-2.5 pr-3 text-left transition-colors hover:bg-neutral-soft"
               >
                 <span
-                  className={`flex size-9 items-center justify-center rounded-md text-white ${ws.markBg}`}
+                  className={`flex size-9 items-center justify-center rounded-md text-on-color ${ws.markBg}`}
                 >
                   {ws.id === "sandbox" ? (
                     <span className="text-sm font-medium">{ws.mark}</span>
@@ -197,7 +230,7 @@ export function Sidebar() {
                       }`}
                     >
                       <span
-                        className={`flex size-8 items-center justify-center rounded-[9px] text-sm font-medium text-white ${w.markBg}`}
+                        className={`flex size-8 items-center justify-center rounded-[9px] text-sm font-medium text-on-color ${w.markBg}`}
                       >
                         {w.mark}
                       </span>
@@ -234,7 +267,7 @@ export function Sidebar() {
           <button
             type="button"
             onClick={openPalette}
-            className="flex h-10 items-center gap-2 rounded-lg border border-stroke px-[11px] text-left text-xs text-muted transition-colors hover:border-[#b2bcc7]"
+            className="flex h-10 items-center gap-2 rounded-lg border border-stroke px-[11px] text-left text-xs text-muted transition-colors hover:border-disabled"
           >
             <Icon icon={Search01Icon} size={16} className="text-strong" />
             <span className="flex-1 leading-[18px]">Search</span>
@@ -376,17 +409,7 @@ export function Sidebar() {
               <MenuItem icon={PreferenceHorizontalIcon} onClick={close}>
                 Preferences
               </MenuItem>
-              <MenuItem
-                icon={Sun03Icon}
-                onClick={close}
-                trailing={
-                  <span className="flex items-center gap-1 text-xs font-medium text-muted">
-                    Light <Icon icon={ArrowRight01Icon} size={16} />
-                  </span>
-                }
-              >
-                Theme
-              </MenuItem>
+              <ThemeRow />
               <MenuItem
                 icon={KeyboardIcon}
                 onClick={close}

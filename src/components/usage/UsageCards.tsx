@@ -71,7 +71,7 @@ export function MonthlyBudgetCard({ amount, onAdjust }: { amount: number; onAdju
         type="button"
         onClick={onAdjust}
         className={`mt-auto flex h-[38px] items-center gap-2 rounded-lg px-3 text-left text-xs font-medium leading-4 transition-colors ${
-          over ? "bg-danger-weak text-danger hover:bg-[#ffdfe4]" : "bg-success-weak text-success hover:bg-[#d0f5e6]"
+          over ? "bg-danger-weak text-danger hover:opacity-85" : "bg-success-weak text-success hover:opacity-85"
         }`}
       >
         <Icon icon={over ? Alert02Icon : Tick02Icon} size={16} className={over ? "text-red" : "text-emerald"} />

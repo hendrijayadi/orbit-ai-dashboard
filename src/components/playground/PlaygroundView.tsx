@@ -165,7 +165,7 @@ export function PlaygroundView() {
                         setRetryAt(null);
                         close();
                       }}
-                      className="h-10 rounded-full bg-red text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+                      className="h-10 rounded-full bg-red text-xs font-medium text-on-color transition-opacity hover:opacity-90 disabled:opacity-40"
                     >
                       Clear messages
                     </button>

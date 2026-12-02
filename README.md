@@ -25,6 +25,9 @@ Next.js 16 · TypeScript · Tailwind CSS v4 · Hugeicons
 ## Deployment
 Di-deploy ke Vercel otomatis setiap push ke branch `main`.
 
+## Tema
+Light, Dark dan Auto (mengikuti perangkat). Ganti lewat menu akun di sidebar atau ⌘K → "Toggle dark mode".
+
 ## Halaman
 - `/` Overview
 - `/usage` Usage (spend, budget, rate limits, API keys, alerts)

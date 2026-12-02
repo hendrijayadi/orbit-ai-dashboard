@@ -49,7 +49,7 @@ export default function Home() {
           </FadeIn>
         </section>
 
-        <OurServices startIndex={10} />
+        <OurServices />
       </div>
     </>
   );

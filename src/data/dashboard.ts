@@ -124,34 +124,61 @@ export const notifications: {
 export const topUpAmounts = [100, 250, 500, 1000];
 export const creditBalanceValue = 1240.5;
 
-export type ServiceFigure = "terminal" | "relay" | "cabinet";
+export type ServiceFigure = "terminal" | "relay" | "cabinet" | "exploded" | "terrain";
 
 export const services: {
   id: string;
   figure: ServiceFigure;
   title: string;
-  description: string;
-  meta: string;
+  headline: string;
+  cta: string;
+  status: string;
+  /** status "live" = tombol aktif, selain itu chip abu-abu */
+  live: boolean;
 }[] = [
   {
     id: "inference",
     figure: "terminal",
     title: "Inference API",
-    description: "Low-latency endpoints for Orbit Pro, Fast and Vision, with streaming and batch modes.",
-    meta: "p50 · 320 ms",
+    headline: "Stream answers from Orbit Pro, Fast and Vision in milliseconds.",
+    cta: "Read the API docs",
+    status: "p50 · 320 ms",
+    live: true,
   },
   {
     id: "agents",
     figure: "relay",
     title: "Agent orchestration",
-    description: "Route tasks across tools and sub-agents, with retries and traces for every hop.",
-    meta: "4 agents live",
+    headline: "Route every task across tools and sub-agents, hop by hop.",
+    cta: "Build an agent",
+    status: "4 agents live",
+    live: true,
   },
   {
     id: "capacity",
     figure: "cabinet",
     title: "Dedicated capacity",
-    description: "Reserved GPU blades for steady throughput, scaled up the moment traffic spikes.",
-    meta: "12 blades",
+    headline: "Reserve GPU blades that scale out the moment traffic spikes.",
+    cta: "Talk to sales",
+    status: "12 blades",
+    live: true,
+  },
+  {
+    id: "finetune",
+    figure: "exploded",
+    title: "Fine-tuning",
+    headline: "Train Orbit on your own data, one layer at a time.",
+    cta: "Start a job",
+    status: "Beta",
+    live: true,
+  },
+  {
+    id: "observability",
+    figure: "terrain",
+    title: "Observability",
+    headline: "See latency, cost and errors rise and fall across your workspace.",
+    cta: "Join waitlist",
+    status: "Coming soon",
+    live: false,
   },
 ];

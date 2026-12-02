@@ -60,12 +60,12 @@ const groups: { title: string; items: NavItem[] }[] = [
 
 const accountItems: NavItem[] = [
   { label: "Billing", icon: CreditCardIcon, href: "/billing" },
-  { label: "API keys", icon: Key01Icon },
+  { label: "API keys", icon: Key01Icon, href: "/api-keys" },
 ];
 
 const footerItems: NavItem[] = [
-  { label: "Settings", icon: Settings01Icon },
-  { label: "Help & docs", icon: HelpCircleIcon },
+  { label: "Settings", icon: Settings01Icon, href: "/settings" },
+  { label: "Help & docs", icon: HelpCircleIcon, href: "/help" },
 ];
 
 const agentItems = [

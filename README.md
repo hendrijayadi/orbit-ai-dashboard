@@ -32,6 +32,9 @@ Di-deploy ke Vercel otomatis setiap push ke branch `main`.
 - `/playground` Playground (chat dengan streaming, settings, preset, view code)
 - `/models` Models (kartu model, tabel, routing agent, compare/enable/request access)
 - `/billing` Billing (plan, siklus tagihan, kredit, invoice PDF/CSV, billing details)
+- `/api-keys` API keys (buat/rotate/revoke key, keamanan, requests per key)
+- `/settings` Settings (workspace, data & logs, anggota, environment, danger zone)
+- `/help` Help & docs (pencarian docs, panduan, chat & email support, status sistem)
 
 ## Progres
 - [x] Step 01 – Desain Figma

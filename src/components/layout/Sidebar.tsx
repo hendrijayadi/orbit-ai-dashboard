@@ -1,5 +1,14 @@
+"use client";
+
 import {
   Add01Icon,
+  Logout03Icon,
+  PreferenceHorizontalIcon,
+  Sun03Icon,
+  Tick02Icon,
+  UserIcon,
+  KeyboardIcon,
+  ArrowRight01Icon,
   ChartColumnIcon,
   ChartIncreaseIcon,
   CreditCardIcon,
@@ -16,8 +25,11 @@ import {
   UnfoldMoreIcon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
+import { useState } from "react";
+import { useOverlays } from "@/components/overlays/OverlayProvider";
+import { MenuDivider, MenuItem, MenuLabel, Popover } from "@/components/ui/overlay";
 import { Icon } from "@/components/ui/primitives";
-import { user } from "@/data/dashboard";
+import { user, workspaces } from "@/data/dashboard";
 
 type NavItem = { label: string; icon: IconSvgElement; active?: boolean };
 
@@ -83,42 +95,101 @@ function GroupLabel({ children, action }: { children: string; action?: React.Rea
 }
 
 export function Sidebar() {
+  const { openPalette } = useOverlays();
+  const [workspaceId, setWorkspaceId] = useState("prod");
+  const ws = workspaces.find((w) => w.id === workspaceId)!;
+
   return (
-    <aside className="sticky top-4 hidden h-[calc(100vh-32px)] max-h-[992px] min-h-[640px] w-60 shrink-0 flex-col overflow-y-auto rounded-card bg-surface p-3 lg:flex">
+    <aside className="sticky top-4 z-30 hidden h-[calc(100vh-32px)] max-h-[992px] min-h-[640px] w-60 shrink-0 flex-col rounded-card bg-surface p-3 lg:flex">
       <nav className="flex flex-1 flex-col gap-4">
         {/* Workspace + search */}
         <div className="flex flex-col gap-3">
+          <Popover
+            width={280}
+            trigger={(props) => (
+              <button
+                type="button"
+                {...props}
+                className="flex h-14 w-full items-center gap-2.5 rounded-xl bg-neutral-weak pl-2.5 pr-3 text-left transition-colors hover:bg-neutral-soft"
+              >
+                <span className={`flex size-9 items-center justify-center rounded-md text-white ${ws.markBg}`}>
+                  {ws.id === "sandbox" ? (
+                    <span className="text-sm font-medium">{ws.mark}</span>
+                  ) : (
+                    <Icon icon={SparklesIcon} size={18} />
+                  )}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium leading-5 text-strong">{ws.name}</span>
+                  <span className="flex items-center gap-1 text-xs leading-[18px] text-muted">
+                    <span className="relative flex size-1.5">
+                      {ws.id === "prod" && (
+                        <span className="absolute inset-0 animate-ping rounded-full bg-emerald opacity-75 motion-reduce:hidden" />
+                      )}
+                      <span className={`relative size-1.5 rounded-full ${ws.dot}`} />
+                    </span>
+                    {ws.env}
+                  </span>
+                </span>
+                <Icon icon={UnfoldMoreIcon} size={16} className="text-muted" />
+              </button>
+            )}
+            className="p-[7px]"
+          >
+            {(close) => (
+              <>
+                <MenuLabel>WORKSPACES</MenuLabel>
+                <div className="flex flex-col gap-1">
+                  {workspaces.map((w) => (
+                    <button
+                      key={w.id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={w.id === workspaceId}
+                      onClick={() => {
+                        setWorkspaceId(w.id);
+                        close();
+                      }}
+                      className={`flex h-12 w-full items-center gap-2.5 rounded-md px-2.5 text-left transition-colors ${
+                        w.id === workspaceId ? "bg-neutral-soft" : "hover:bg-neutral-weak"
+                      }`}
+                    >
+                      <span className={`flex size-8 items-center justify-center rounded-[9px] text-sm font-medium text-white ${w.markBg}`}>
+                        {w.mark}
+                      </span>
+                      <span className="flex-1">
+                        <span className="block text-xs font-medium leading-4 text-strong">{w.name}</span>
+                        <span className="flex items-center gap-1 text-xs leading-[18px] text-muted">
+                          <span className={`size-1.5 rounded-full ${w.dot}`} />
+                          {w.env}
+                        </span>
+                      </span>
+                      {w.id === workspaceId && <Icon icon={Tick02Icon} size={18} className="text-brand" />}
+                    </button>
+                  ))}
+                </div>
+                <div className="-mx-[7px] my-[9px] h-px bg-stroke-soft" />
+                <MenuItem icon={Add01Icon} onClick={close}>
+                  <span className="text-xs">Create workspace</span>
+                </MenuItem>
+                <MenuItem icon={Sun03Icon} onClick={close}>
+                  <span className="text-xs">Workspace settings</span>
+                </MenuItem>
+              </>
+            )}
+          </Popover>
+
           <button
             type="button"
-            className="flex h-14 items-center gap-2.5 rounded-xl bg-neutral-weak pl-2.5 pr-3 text-left"
+            onClick={openPalette}
+            className="flex h-10 items-center gap-2 rounded-lg border border-stroke px-[11px] text-left text-xs text-muted transition-colors hover:border-[#b2bcc7]"
           >
-            <span className="flex size-9 items-center justify-center rounded-md bg-brand text-white">
-              <Icon icon={SparklesIcon} size={18} />
-            </span>
-            <span className="flex-1">
-              <span className="block text-sm font-medium leading-5 text-strong">Orbit AI</span>
-              <span className="flex items-center gap-1 text-xs leading-[18px] text-muted">
-                <span className="relative flex size-1.5">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-emerald opacity-75 motion-reduce:hidden" />
-                  <span className="relative size-1.5 rounded-full bg-emerald" />
-                </span>
-                Production
-              </span>
-            </span>
-            <Icon icon={UnfoldMoreIcon} size={16} className="text-muted" />
-          </button>
-
-          <label className="flex h-10 items-center gap-2 rounded-lg border border-stroke px-[11px] text-xs text-muted focus-within:border-brand">
             <Icon icon={Search01Icon} size={16} className="text-strong" />
-            <input
-              type="search"
-              placeholder="Search"
-              className="min-w-0 flex-1 bg-transparent leading-[18px] text-strong outline-none placeholder:text-muted"
-            />
+            <span className="flex-1 leading-[18px]">Search</span>
             <kbd className="rounded-xs bg-neutral-weak px-2 py-[3px] font-sans text-xs font-medium leading-4 text-muted">
               ⌘K
             </kbd>
-          </label>
+          </button>
         </div>
 
         {groups.map((g) => (
@@ -184,22 +255,71 @@ export function Sidebar() {
           ))}
         </div>
         <div className="h-px bg-stroke-soft" />
-        <div className="flex items-center gap-2.5 pl-2">
-          <span className="flex size-9 items-center justify-center rounded-full bg-contrast text-xs font-medium text-white">
-            {user.initials}
-          </span>
-          <div className="flex-1">
-            <p className="text-sm font-medium leading-5 text-strong">{user.name}</p>
-            <p className="text-xs leading-[18px] text-muted">View profile</p>
-          </div>
-          <button
-            type="button"
-            aria-label="Account menu"
-            className="flex size-8 items-center justify-center rounded-full border border-stroke text-strong hover:bg-neutral-weak"
-          >
-            <Icon icon={UnfoldMoreIcon} size={14} />
-          </button>
-        </div>
+        <Popover
+          side="top"
+          offset={16}
+          width={260}
+          className="p-[7px]"
+          trigger={(props, open) => (
+            <div className="flex items-center gap-2.5 pl-2">
+              <span className="flex size-9 items-center justify-center rounded-full bg-contrast text-xs font-medium text-white">
+                {user.initials}
+              </span>
+              <div className="flex-1">
+                <p className="text-sm font-medium leading-5 text-strong">{user.name}</p>
+                <p className="text-xs leading-[18px] text-muted">View profile</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Account menu"
+                {...props}
+                className={`flex size-8 items-center justify-center rounded-full border border-stroke text-strong transition-colors hover:bg-neutral-weak ${
+                  open ? "bg-neutral-weak" : ""
+                }`}
+              >
+                <Icon icon={UnfoldMoreIcon} size={14} />
+              </button>
+            </div>
+          )}
+        >
+          {(close) => (
+            <>
+              <div className="-mx-[7px] -mt-[7px] mb-[7px] flex items-center gap-3 border-b border-stroke-soft px-[15px] py-[15px]">
+                <span className="flex size-10 items-center justify-center rounded-full bg-contrast text-xs font-medium text-white">
+                  {user.initials}
+                </span>
+                <div>
+                  <p className="text-sm font-medium leading-5 text-strong">{user.name}</p>
+                  <p className="text-xs leading-[18px] text-muted">{user.email}</p>
+                </div>
+              </div>
+              <MenuItem icon={UserIcon} onClick={close}>Profile</MenuItem>
+              <MenuItem icon={PreferenceHorizontalIcon} onClick={close}>Preferences</MenuItem>
+              <MenuItem
+                icon={Sun03Icon}
+                onClick={close}
+                trailing={
+                  <span className="flex items-center gap-1 text-xs font-medium text-muted">
+                    Light <Icon icon={ArrowRight01Icon} size={16} />
+                  </span>
+                }
+              >
+                Theme
+              </MenuItem>
+              <MenuItem
+                icon={KeyboardIcon}
+                onClick={close}
+                trailing={<span className="text-xs font-medium text-muted">?</span>}
+              >
+                Keyboard shortcuts
+              </MenuItem>
+              <MenuDivider />
+              <MenuItem icon={Logout03Icon} danger height={32} onClick={close}>
+                Log out
+              </MenuItem>
+            </>
+          )}
+        </Popover>
       </div>
     </aside>
   );

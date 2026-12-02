@@ -30,6 +30,6 @@ Di-deploy ke Vercel otomatis setiap push ke branch `main`.
 - [x] Step 02 – Setup project & dokumentasi
 - [x] Step 03/04 – Figma MCP → kode
 - [x] Step 05 – Review di localhost
-- [ ] Step 06 – Visual QA & iterasi
+- [x] Step 06 – Visual QA & iterasi
 - [x] Step 07 – GitHub
-- [ ] Step 08 – Vercel
+- [x] Step 08 – Vercel (https://orbit-ai-dashboard.vercel.app)

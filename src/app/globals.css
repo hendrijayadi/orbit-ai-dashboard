@@ -45,6 +45,17 @@
   --radius-card: 24px;
   --radius-6xl: 28px;
 
+  /* Overlay */
+  --color-brand-subtle: #f8f8ff;
+  --color-danger-weak: #ffebee;
+  --color-lime-check: #7fc52a;
+  --color-orange: #ff8a3d;
+  --color-mark-gray: #697c8e;
+
+  /* Elevation e4 (dropdown, popover, modal) */
+  --shadow-e4: 0 32px 32px -16px #00000008, 0 20px 20px -12px #00000008,
+    0 3px 3px -1.5px #00000008, 0 1px 1px -0.5px #00000008;
+
   /* Elevation e3 */
   --shadow-e3: 0 20px 20px -12px #00000008, 0 3px 3px -1.5px #00000008,
     0 1px 1px -0.5px #00000008;

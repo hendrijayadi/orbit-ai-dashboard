@@ -2,7 +2,7 @@
 
 export type SeriesKey = "pro" | "fast" | "vision";
 
-export const user = { name: "Atika", initials: "AT" };
+export const user = { name: "Atika", initials: "AT", email: "atika@orbit.ai" };
 
 export const dateRange = "Last 7 days · Oct 28 – Nov 3";
 
@@ -28,13 +28,13 @@ export const requestsByDay: {
   fast: number;
   vision: number;
 }[] = [
-  { day: "Wed", date: "Oct 28", pro: 40, fast: 29, vision: 11 },
-  { day: "Thu", date: "Oct 29", pro: 46, fast: 29, vision: 13 },
-  { day: "Fri", date: "Oct 30", pro: 37, fast: 25, vision: 10 },
+  { day: "Wed", date: "Oct 28", pro: 40, fast: 30, vision: 10 },
+  { day: "Thu", date: "Oct 29", pro: 46, fast: 30, vision: 12 },
+  { day: "Fri", date: "Oct 30", pro: 37, fast: 26, vision: 9 },
   { day: "Sat", date: "Oct 31", pro: 26, fast: 18, vision: 2 },
   { day: "Sun", date: "Nov 1", pro: 23, fast: 14, vision: 2 },
-  { day: "Mon", date: "Nov 2", pro: 52, fast: 33, vision: 12 },
-  { day: "Tue", date: "Nov 3", pro: 31, fast: 21, vision: 8 },
+  { day: "Mon", date: "Nov 2", pro: 52, fast: 35, vision: 10 },
+  { day: "Tue", date: "Nov 3", pro: 31, fast: 23, vision: 6 },
 ];
 
 export const tokenUsage = {
@@ -83,3 +83,43 @@ export const credit = {
   ],
   todayIndex: 5,
 };
+
+/* ------------------------------------------------------------------ */
+/* Overlay                                                             */
+/* ------------------------------------------------------------------ */
+
+export type Workspace = { id: string; name: string; env: string; mark: string; dot: string; markBg: string };
+
+export const workspaces: Workspace[] = [
+  { id: "prod", name: "Orbit AI", env: "Production", mark: "O", dot: "bg-emerald", markBg: "bg-brand" },
+  { id: "staging", name: "Orbit AI", env: "Staging", mark: "O", dot: "bg-orange", markBg: "bg-brand" },
+  { id: "sandbox", name: "Atika's sandbox", env: "Personal", mark: "A", dot: "bg-disabled", markBg: "bg-mark-gray" },
+];
+
+export const dateRanges = [
+  { id: "today", label: "Today", range: "Nov 3" },
+  { id: "yesterday", label: "Yesterday", range: "Nov 2" },
+  { id: "7d", label: "Last 7 days", range: "Oct 28 – Nov 3" },
+  { id: "30d", label: "Last 30 days", range: "Oct 5 – Nov 3" },
+  { id: "month", label: "This month", range: "Nov 1 – Nov 3" },
+  { id: "90d", label: "Last 90 days", range: "Aug 6 – Nov 3" },
+] as const;
+
+export type NotificationKind = "error" | "deploy" | "warning" | "success";
+
+export const notifications: {
+  id: string;
+  kind: NotificationKind;
+  title: string;
+  meta: string;
+  unread: boolean;
+  alert: boolean;
+}[] = [
+  { id: "n1", kind: "error", title: "Research Agent failed 3 runs", meta: "Timeout on web search tool · 12 min ago", unread: true, alert: true },
+  { id: "n2", kind: "deploy", title: "Support Agent deployed", meta: "Production · 1 h ago", unread: true, alert: false },
+  { id: "n3", kind: "warning", title: "Rate limit at 90%", meta: "Orbit Pro · 3 h ago", unread: false, alert: true },
+  { id: "n4", kind: "success", title: "Fine-tune job completed", meta: "Orbit Fast v1 · 5 h ago", unread: false, alert: false },
+];
+
+export const topUpAmounts = [100, 250, 500, 1000];
+export const creditBalanceValue = 1240.5;

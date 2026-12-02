@@ -5,12 +5,14 @@ import { RequestsByModel } from "@/components/cards/RequestsByModel";
 import { TokenUsage } from "@/components/cards/TokenUsage";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { OverlayProvider } from "@/components/overlays/OverlayProvider";
 import { FadeIn } from "@/components/ui/motion";
 import { STAGGER } from "@/components/ui/motion-config";
 import { kpis } from "@/data/dashboard";
 
 export default function Home() {
   return (
+    <OverlayProvider>
     <div className="flex min-h-screen items-start gap-6 p-4">
       <Sidebar />
 
@@ -28,7 +30,7 @@ export default function Home() {
             ))}
           </section>
 
-          <section className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <section className="relative z-10 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <FadeIn index={5} className="min-w-0">
               <RequestsByModel />
             </FadeIn>
@@ -51,5 +53,6 @@ export default function Home() {
         </div>
       </main>
     </div>
+    </OverlayProvider>
   );
 }

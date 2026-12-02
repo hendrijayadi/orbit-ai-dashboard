@@ -1,4 +1,5 @@
 import { Calendar03Icon, Target02Icon, Wallet01Icon } from "@hugeicons/core-free-icons";
+import { TopUpButton } from "@/components/overlays/TopUpButton";
 import { CountUp, GrowY } from "@/components/ui/motion";
 import { Card, CardHeader, Icon } from "@/components/ui/primitives";
 import { credit } from "@/data/dashboard";
@@ -60,12 +61,7 @@ export function CreditBalance() {
         </div>
       </dl>
 
-      <button
-        type="button"
-        className="mt-auto h-12 w-full rounded-full bg-surface px-4 text-base font-medium leading-6 text-strong transition-[background-color,transform] duration-150 hover:bg-neutral-soft active:scale-[0.98]"
-      >
-        Top up credits
-      </button>
+      <TopUpButton />
     </Card>
   );
 }

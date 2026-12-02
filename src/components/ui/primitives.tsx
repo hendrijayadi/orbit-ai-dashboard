@@ -147,7 +147,7 @@ export function CardHeader({
         />
       )}
       <div className="min-w-0 flex-1 pt-px">
-        <h2 className={`text-lg font-medium leading-6 ${dark ? "text-white" : "text-strong"}`}>
+        <h2 className={`truncate text-lg font-medium leading-6 ${dark ? "text-white" : "text-strong"}`}>
           {title}
         </h2>
         <p className={`text-xs leading-[18px] ${dark ? "text-soft" : "text-muted"}`}>{subtitle}</p>

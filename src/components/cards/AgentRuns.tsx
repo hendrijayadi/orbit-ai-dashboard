@@ -8,6 +8,7 @@ import {
   Search01Icon,
   Target02Icon,
 } from "@hugeicons/core-free-icons";
+import { CountUp, RevealX } from "@/components/ui/motion";
 import { Badge, Card, CardFooterLink, CardHeader, ListRow } from "@/components/ui/primitives";
 import { agentRuns, agents } from "@/data/dashboard";
 
@@ -18,7 +19,9 @@ function BigStat({ value, unit, badge }: { value: string; unit: string; badge: s
   return (
     <div className="mt-[18px] flex items-center justify-between gap-2">
       <p className="flex items-baseline gap-2.5">
-        <span className="text-4xl font-medium leading-[48px] tracking-[-0.36px] text-strong">{value}</span>
+        <span className="text-4xl font-medium leading-[48px] tracking-[-0.36px] text-strong">
+          <CountUp value={value} delay={0.5} />
+        </span>
         <span className="text-xs leading-[18px] text-muted">{unit}</span>
       </p>
       <Badge>{badge}</Badge>
@@ -33,7 +36,7 @@ export function AgentRunsByAgent() {
       <CardHeader icon={BotIcon} title="Agent runs" subtitle="Last 7 days, by agent" />
       <BigStat value={agentRuns.total} unit="runs" badge={agentRuns.delta} />
 
-      <div className="mt-3 flex h-3.5 gap-1">
+      <RevealX delay={0.55} className="mt-3 flex h-3.5 gap-1">
         {agents.map((a, i) => (
           <span
             key={a.name}
@@ -41,7 +44,7 @@ export function AgentRunsByAgent() {
             style={{ flexGrow: a.runs / total }}
           />
         ))}
-      </div>
+      </RevealX>
 
       <div className="mb-4 mt-[22px] flex flex-col gap-2.5">
         {agents.map((a, i) => (
@@ -61,10 +64,10 @@ export function AgentRunsByResult() {
       <CardHeader icon={Target02Icon} title="Agent runs" subtitle="Last 7 days, by result" />
       <BigStat value={agentRuns.successRate} unit="success" badge={agentRuns.successDelta} />
 
-      <div className="mt-3 flex h-3.5 gap-1">
+      <RevealX delay={0.55} className="mt-3 flex h-3.5 gap-1">
         <span className="h-full rounded-[7px] bg-lime" style={{ flexGrow: agentRuns.succeeded / total }} />
         <span className="h-full w-2 shrink-0 rounded-[5px] bg-red" />
-      </div>
+      </RevealX>
 
       <div className="mb-4 mt-[22px] flex flex-col gap-2.5">
         <ListRow

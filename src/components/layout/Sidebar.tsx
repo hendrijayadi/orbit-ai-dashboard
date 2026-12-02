@@ -98,7 +98,10 @@ export function Sidebar() {
             <span className="flex-1">
               <span className="block text-sm font-medium leading-5 text-strong">Orbit AI</span>
               <span className="flex items-center gap-1 text-xs leading-[18px] text-muted">
-                <span className="size-1.5 rounded-full bg-emerald" />
+                <span className="relative flex size-1.5">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-emerald opacity-75 motion-reduce:hidden" />
+                  <span className="relative size-1.5 rounded-full bg-emerald" />
+                </span>
                 Production
               </span>
             </span>
@@ -151,7 +154,12 @@ export function Sidebar() {
                 </span>
                 <span className="flex-1 text-xs leading-[18px] text-strong">{a.name}</span>
                 <span className={`flex items-center gap-1.5 text-xs font-medium leading-4 ${a.tone}`}>
-                  <span className={`size-1.5 rounded-full ${a.dot}`} />
+                  <span className="relative flex size-1.5">
+                    {a.status === "Live" && (
+                      <span className={`absolute inset-0 animate-ping rounded-full opacity-75 motion-reduce:hidden ${a.dot}`} />
+                    )}
+                    <span className={`relative size-1.5 rounded-full ${a.dot}`} />
+                  </span>
                   {a.status}
                 </span>
               </a>

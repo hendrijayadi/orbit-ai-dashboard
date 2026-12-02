@@ -1,4 +1,5 @@
 import { Calendar03Icon, Target02Icon, Wallet01Icon } from "@hugeicons/core-free-icons";
+import { CountUp, GrowY } from "@/components/ui/motion";
 import { Card, CardHeader, Icon } from "@/components/ui/primitives";
 import { credit } from "@/data/dashboard";
 
@@ -20,7 +21,9 @@ export function CreditBalance() {
         }
       />
 
-      <p className="mt-[18px] text-4xl font-medium leading-[48px] tracking-[-0.36px]">{credit.balance}</p>
+      <p className="mt-[18px] text-4xl font-medium leading-[48px] tracking-[-0.36px]">
+        <CountUp value={credit.balance} delay={0.6} duration={1.4} />
+      </p>
       <p className="mt-1 text-xs leading-[18px] text-soft">{credit.daysLeft}</p>
 
       {/* Daily spend */}
@@ -30,7 +33,8 @@ export function CreditBalance() {
           return (
             <div key={i} className="flex w-[31px] flex-col items-center">
               <div className="flex h-12 w-full items-end">
-                <span
+                <GrowY
+                  delay={0.7 + i * 0.06}
                   className={`block w-full rounded-xs ${today ? "bg-lime" : "bg-[#3b4551]"}`}
                   style={{ height: (d.v / max) * MAX_BAR }}
                 />
@@ -58,7 +62,7 @@ export function CreditBalance() {
 
       <button
         type="button"
-        className="mt-auto h-12 w-full rounded-full bg-surface px-4 text-base font-medium leading-6 text-strong transition-colors hover:bg-neutral-soft"
+        className="mt-auto h-12 w-full rounded-full bg-surface px-4 text-base font-medium leading-6 text-strong transition-[background-color,transform] duration-150 hover:bg-neutral-soft active:scale-[0.98]"
       >
         Top up credits
       </button>

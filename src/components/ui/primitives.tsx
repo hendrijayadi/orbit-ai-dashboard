@@ -33,7 +33,9 @@ export function Card({
 }) {
   return (
     <section
-      className={`rounded-card ${dark ? "bg-contrast text-white" : "bg-surface"} ${className}`}
+      className={`h-full rounded-card transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transform-none ${
+        dark ? "bg-contrast text-white hover:shadow-[0_16px_32px_-16px_rgb(22_25_29/0.45)]" : "bg-surface hover:shadow-e3"
+      } ${className}`}
     >
       {children}
     </section>
@@ -66,11 +68,14 @@ export function IconButton({
       type="button"
       aria-label={label}
       style={{ width: size, height: size }}
-      className="relative inline-flex shrink-0 items-center justify-center rounded-full border border-stroke bg-surface text-strong transition-colors hover:bg-neutral-weak"
+      className="relative inline-flex shrink-0 items-center justify-center rounded-full border border-stroke bg-surface text-strong transition-[background-color,transform] duration-150 hover:bg-neutral-weak active:scale-95"
     >
       <Icon icon={icon} size={iconSize} />
       {dot && (
-        <span className="absolute right-[10px] top-[9px] size-2 rounded-full border-[1.5px] border-white bg-brand" />
+        <span className="absolute right-[10px] top-[9px] flex size-2">
+          <span className="absolute inset-0 animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden [animation-iteration-count:3]" />
+          <span className="relative size-2 rounded-full border-[1.5px] border-white bg-brand" />
+        </span>
       )}
     </button>
   );

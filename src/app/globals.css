@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Design tokens dari Figma (Orbit AI) */
+@theme {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Background */
+  --color-canvas: #f7f7f7;
+  --color-surface: #ffffff;
+  --color-contrast: #16191d;
+  --color-neutral-weak: #f6f7f8;
+  --color-neutral-soft: #eceff2;
+  --color-brand-weak: #eceeff;
+  --color-success-weak: #e0faf0;
+  --color-warning-weak: #fff4eb;
+  --color-lime-weak: #effbdd;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Text */
+  --color-strong: #16191d;
+  --color-muted: #546475;
+  --color-soft: #8898a8;
+  --color-disabled: #b2bcc7;
+  --color-success: #0b4632;
+  --color-warning: #713a0a;
+  --color-danger: #681220;
+  --color-icon: #697c8e;
+
+  /* Accent / chart */
+  --color-brand: #6e7bff;
+  --color-lime: #a8f04a;
+  --color-lime-strong: #4c7a12;
+  --color-emerald: #1fc18b;
+  --color-red: #fb3758;
+  --color-sky: #47bcff;
+
+  /* Stroke */
+  --color-stroke: #d6dbe1;
+  --color-stroke-soft: #eceff2;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-card: 24px;
+  --radius-6xl: 28px;
+
+  /* Elevation e3 */
+  --shadow-e3: 0 20px 20px -12px #00000008, 0 3px 3px -1.5px #00000008,
+    0 1px 1px -0.5px #00000008;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-strong);
+  font-family: var(--font-sans);
+}
+
+/* Pola garis diagonal (bagian "unused limit" pada grafik) */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #c9d0d8 0 2px,
+    transparent 2px 6px
+  );
+  background-color: #eef1f4;
 }

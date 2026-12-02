@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbit AI Dashboard
 
-## Getting Started
+Dashboard AI workspace (API requests, token usage, agent runs, credit balance) yang diimplementasikan dari desain Figma.
 
-First, run the development server:
+## Menjalankan di komputer sendiri
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Script
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Server development (localhost:3000) |
+| `npm run build` | Build produksi |
+| `npm run start` | Menjalankan hasil build |
+| `npm run lint` | Cek kualitas kode |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech stack
+Next.js 15 · TypeScript · Tailwind CSS v4 · lucide-react
 
-## Learn More
+## Deployment
+Di-deploy ke Vercel otomatis setiap push ke branch `main`.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Progres
+- [x] Step 01 – Desain Figma
+- [x] Step 02 – Setup project & dokumentasi
+- [ ] Step 03/04 – Figma MCP → kode
+- [ ] Step 05 – Review di localhost
+- [ ] Step 06 – Visual QA & iterasi
+- [ ] Step 07 – GitHub
+- [ ] Step 08 – Vercel

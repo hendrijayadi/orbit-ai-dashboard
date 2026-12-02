@@ -1,0 +1,64 @@
+import { Card } from "@/components/ui/primitives";
+import { series, tokenUsage } from "@/data/dashboard";
+
+const R_OUT = 140;
+const R_IN = 94;
+const GAP_DEG = 1.6;
+
+function polar(r: number, deg: number) {
+  // 180° = kiri, 0° = kanan (setengah lingkaran atas)
+  const rad = (deg * Math.PI) / 180;
+  return [R_OUT + r * Math.cos(rad), R_OUT - r * Math.sin(rad)];
+}
+
+function arcPath(startDeg: number, endDeg: number) {
+  const [x1, y1] = polar(R_OUT, startDeg);
+  const [x2, y2] = polar(R_OUT, endDeg);
+  const [x3, y3] = polar(R_IN, endDeg);
+  const [x4, y4] = polar(R_IN, startDeg);
+  const large = startDeg - endDeg > 180 ? 1 : 0;
+  return `M${x1} ${y1} A${R_OUT} ${R_OUT} 0 ${large} 1 ${x2} ${y2} L${x3} ${y3} A${R_IN} ${R_IN} 0 ${large} 0 ${x4} ${y4} Z`;
+}
+
+export function TokenUsage() {
+  const colorOf = (k: string) => series.find((s) => s.key === k)!.color;
+  let cursor = 180;
+  const arcs = tokenUsage.shares.map((s, i) => {
+    const sweep = (s.pct / 100) * 180;
+    const start = cursor - (i === 0 ? 0 : GAP_DEG / 2);
+    const end = cursor - sweep + (i === tokenUsage.shares.length - 1 ? 0 : GAP_DEG / 2);
+    cursor -= sweep;
+    return { ...s, d: arcPath(start, end) };
+  });
+
+  return (
+    <Card className="flex min-w-0 flex-col px-6 pb-[13px] pt-[21px]">
+      <h2 className="text-lg font-medium leading-6 text-strong">Token usage by model</h2>
+      <p className="text-xs leading-[18px] text-muted">Last 7 days</p>
+
+      <div className="relative mx-auto mt-[27px] w-full max-w-[280px]">
+        <svg viewBox={`0 0 ${R_OUT * 2} ${R_OUT}`} className="block w-full" role="img" aria-label="Token share per model">
+          {arcs.map((a) => (
+            <path key={a.key} d={a.d} fill={colorOf(a.key)} />
+          ))}
+        </svg>
+        <div className="absolute inset-x-0 bottom-[-2px] text-center">
+          <p className="text-[32px] font-medium leading-10 tracking-[-0.32px] text-strong">
+            {tokenUsage.total}
+          </p>
+          <p className="text-xs leading-[18px] text-muted">tokens processed</p>
+        </div>
+      </div>
+
+      <div className="mt-5 grid grid-cols-3 border-t border-stroke-soft pt-[17px]">
+        {tokenUsage.shares.map((s) => (
+          <div key={s.key}>
+            <span className="block h-1.5 w-6 rounded-[3px]" style={{ background: colorOf(s.key) }} />
+            <p className="mt-2 text-xl font-medium leading-6 text-strong">{s.pct}%</p>
+            <p className="text-xs leading-[18px] text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}

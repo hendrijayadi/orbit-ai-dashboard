@@ -20,7 +20,7 @@ Buka http://localhost:3000.
 | `npm run lint` | Cek kualitas kode |
 
 ## Tech stack
-Next.js 15 · TypeScript · Tailwind CSS v4 · lucide-react
+Next.js 15 · TypeScript · Tailwind CSS v4 · Hugeicons
 
 ## Deployment
 Di-deploy ke Vercel otomatis setiap push ke branch `main`.
@@ -28,8 +28,8 @@ Di-deploy ke Vercel otomatis setiap push ke branch `main`.
 ## Progres
 - [x] Step 01 – Desain Figma
 - [x] Step 02 – Setup project & dokumentasi
-- [ ] Step 03/04 – Figma MCP → kode
-- [ ] Step 05 – Review di localhost
+- [x] Step 03/04 – Figma MCP → kode
+- [x] Step 05 – Review di localhost
 - [ ] Step 06 – Visual QA & iterasi
-- [ ] Step 07 – GitHub
+- [x] Step 07 – GitHub
 - [ ] Step 08 – Vercel

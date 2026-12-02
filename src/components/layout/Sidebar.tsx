@@ -52,14 +52,14 @@ const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "BUILD",
     items: [
-      { label: "Playground", icon: SourceCodeSquareIcon },
-      { label: "Models", icon: CubeIcon },
+      { label: "Playground", icon: SourceCodeSquareIcon, href: "/playground" },
+      { label: "Models", icon: CubeIcon, href: "/models" },
     ],
   },
 ];
 
 const accountItems: NavItem[] = [
-  { label: "Billing", icon: CreditCardIcon },
+  { label: "Billing", icon: CreditCardIcon, href: "/billing" },
   { label: "API keys", icon: Key01Icon },
 ];
 

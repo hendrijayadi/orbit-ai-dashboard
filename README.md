@@ -29,6 +29,9 @@ Di-deploy ke Vercel otomatis setiap push ke branch `main`.
 - `/` Overview
 - `/usage` Usage (spend, budget, rate limits, API keys, alerts)
 - `/logs` Logs (histogram per jam, request log, drawer detail, live tail)
+- `/playground` Playground (chat dengan streaming, settings, preset, view code)
+- `/models` Models (kartu model, tabel, routing agent, compare/enable/request access)
+- `/billing` Billing (plan, siklus tagihan, kredit, invoice PDF/CSV, billing details)
 
 ## Progres
 - [x] Step 01 – Desain Figma

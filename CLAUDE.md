@@ -18,6 +18,9 @@ Implementasi kode dari desain Figma **Orbit AI → Home / v2 · Sidebar**.
 | `/` Overview | `40004287:499` + state overlay di section `40004287:1348` |
 | `/usage` Usage | section `40004287:8466` |
 | `/logs` Logs | section `40004287:14345` |
+| `/playground` Playground | section `40004287:25782` |
+| `/models` Models | section `40004287:28600` (mendukung `?enable=mini` & `?request=ultra`) |
+| `/billing` Billing | section `40004287:31384` |
 
 ## Struktur folder
 ```
@@ -28,15 +31,21 @@ src/
     (app)/page.tsx    Overview
     (app)/usage/      halaman Usage
     (app)/logs/       halaman Logs
+    (app)/playground/ halaman Playground
+    (app)/models/     halaman Models
+    (app)/billing/    halaman Billing
     globals.css       design tokens (@theme)
   components/
     layout/       Sidebar, PageHeader, DateRangeButton
     cards/        kartu Overview
     usage/        grafik, kartu, toolbar & modal halaman Usage
     logs/         ringkasan, tabel, toolbar & drawer halaman Logs
+    playground/   percakapan, panel settings & modal Playground
+    models/       halaman & modal Models
+    billing/      halaman & modal Billing
     overlays/     command palette, top up (global)
-    ui/           primitives (Card, Badge, Icon...), overlay (Popover, Modal, Drawer, Toggle, Checkbox), motion
-  data/           data dummy: dashboard.ts, usage.ts, logs.ts
+    ui/           primitives (Card, Badge, Icon...), overlay (Popover, Modal, Drawer, Toggle, Checkbox), motion, toast
+  data/           data dummy: dashboard.ts, usage.ts, logs.ts, playground.ts, models.ts
 ```
 
 ## Aturan desain

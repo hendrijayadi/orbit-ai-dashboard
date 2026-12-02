@@ -17,7 +17,7 @@ import { budget, rateLimits, usd, type UsageAlert } from "@/data/usage";
 /* Bagian bersama                                                      */
 /* ------------------------------------------------------------------ */
 
-function ModalHeader({ title, subtitle, onClose }: { title: string; subtitle: string; onClose: () => void }) {
+export function ModalHeader({ title, subtitle, onClose }: { title: string; subtitle: string; onClose: () => void }) {
   return (
     <div className="flex items-start justify-between border-b border-stroke-soft px-[27px] pb-[15px] pt-[23px]">
       <div>
@@ -36,7 +36,7 @@ function ModalHeader({ title, subtitle, onClose }: { title: string; subtitle: st
   );
 }
 
-function ModalFooter({
+export function ModalFooter({
   onCancel,
   submitLabel,
   disabled,
@@ -76,7 +76,7 @@ export function FieldLabel({ children, htmlFor }: { children: ReactNode; htmlFor
   );
 }
 
-const inputBox =
+export const inputBox =
   "flex h-12 items-center rounded-xl border border-stroke bg-surface px-[15px] transition-colors focus-within:border-2 focus-within:border-brand focus-within:px-[14px]";
 
 /** <select> asli bergaya desain (aksesibel & ringan). */

@@ -20,7 +20,7 @@ Buka http://localhost:3000.
 | `npm run lint` | Cek kualitas kode |
 
 ## Tech stack
-Next.js 15 · TypeScript · Tailwind CSS v4 · Hugeicons
+Next.js 16 · TypeScript · Tailwind CSS v4 · Hugeicons
 
 ## Deployment
 Di-deploy ke Vercel otomatis setiap push ke branch `main`.

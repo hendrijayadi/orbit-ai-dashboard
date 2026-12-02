@@ -7,7 +7,7 @@ Implementasi kode dari desain Figma **Orbit AI → Home / v2 · Sidebar**.
 - Frame alternatif: `40004287:219` (Home / v1 · Top nav), dikerjakan nanti
 
 ## Stack
-- Next.js 15 (App Router) + TypeScript
+- Next.js 16 (App Router) + TypeScript — jaga versi Next.js tetap terbaru (Vercel memblokir deploy versi yang rentan)
 - Tailwind CSS v4: token didefinisikan di `src/app/globals.css` lewat `@theme`
 - Ikon: Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`), set ikon yang sama dengan desain Figma
 - Grafik: SVG/CSS buatan sendiri (tanpa library chart) agar mirip piksel dengan desain

@@ -22,12 +22,14 @@ function arcPath(startDeg: number, endDeg: number) {
 
 export function TokenUsage() {
   const colorOf = (k: string) => series.find((s) => s.key === k)!.color;
-  let cursor = 180;
+  const last = tokenUsage.shares.length - 1;
   const arcs = tokenUsage.shares.map((s, i) => {
-    const sweep = (s.pct / 100) * 180;
-    const start = cursor - (i === 0 ? 0 : GAP_DEG / 2);
-    const end = cursor - sweep + (i === tokenUsage.shares.length - 1 ? 0 : GAP_DEG / 2);
-    cursor -= sweep;
+    // sudut awal = 180° dikurangi total porsi sebelum segmen ini
+    const before = tokenUsage.shares.slice(0, i).reduce((sum, x) => sum + x.pct, 0);
+    const from = 180 - (before / 100) * 180;
+    const to = from - (s.pct / 100) * 180;
+    const start = from - (i === 0 ? 0 : GAP_DEG / 2);
+    const end = to + (i === last ? 0 : GAP_DEG / 2);
     return { ...s, d: arcPath(start, end) };
   });
 

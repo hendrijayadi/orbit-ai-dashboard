@@ -191,3 +191,12 @@ body {
 .range:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 4px rgb(110 123 255 / 0.25);
 }
+
+/* Hairline figures (section Our services): warna garis mengikuti token tema */
+.hairline-theme {
+  --hairline-plate: var(--color-surface);
+  --hairline-hi: var(--color-brand);
+  --hairline-edge: var(--color-strong);
+  --hairline-mid: var(--color-soft);
+  --hairline-lo: var(--color-stroke);
+}

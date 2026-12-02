@@ -123,3 +123,35 @@ export const notifications: {
 
 export const topUpAmounts = [100, 250, 500, 1000];
 export const creditBalanceValue = 1240.5;
+
+export type ServiceFigure = "terminal" | "relay" | "cabinet";
+
+export const services: {
+  id: string;
+  figure: ServiceFigure;
+  title: string;
+  description: string;
+  meta: string;
+}[] = [
+  {
+    id: "inference",
+    figure: "terminal",
+    title: "Inference API",
+    description: "Low-latency endpoints for Orbit Pro, Fast and Vision, with streaming and batch modes.",
+    meta: "p50 · 320 ms",
+  },
+  {
+    id: "agents",
+    figure: "relay",
+    title: "Agent orchestration",
+    description: "Route tasks across tools and sub-agents, with retries and traces for every hop.",
+    meta: "4 agents live",
+  },
+  {
+    id: "capacity",
+    figure: "cabinet",
+    title: "Dedicated capacity",
+    description: "Reserved GPU blades for steady throughput, scaled up the moment traffic spikes.",
+    meta: "12 blades",
+  },
+];

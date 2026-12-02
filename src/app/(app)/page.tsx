@@ -7,6 +7,7 @@ import { KpiCard } from "@/components/cards/KpiCard";
 import { RequestsByModel } from "@/components/cards/RequestsByModel";
 import { TokenUsage } from "@/components/cards/TokenUsage";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { OurServices } from "@/components/services/OurServices";
 import { FadeIn } from "@/components/ui/motion";
 import { STAGGER } from "@/components/ui/motion-config";
 import { kpis } from "@/data/dashboard";
@@ -47,6 +48,8 @@ export default function Home() {
             <CreditBalance />
           </FadeIn>
         </section>
+
+        <OurServices startIndex={10} />
       </div>
     </>
   );
